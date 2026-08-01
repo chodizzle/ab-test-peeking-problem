@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B Test Analysis + the Peeking Problem</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --card: #f6f6f7;
+    --border: #e2e2e4;
+    --accent: #b3261e;
+    --accent2: #1a7f37;
+    --code-bg: #f0f0f1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12141a;
+      --fg: #e8e8ea;
+      --muted: #a2a3aa;
+      --card: #1b1e26;
+      --border: #2b2e38;
+      --accent: #ff7a70;
+      --accent2: #5fd38a;
+      --code-bg: #1d2029;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+  h1 { font-size: 1.9rem; margin-bottom: 0.3rem; }
+  .tagline { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+  h2 { margin-top: 2.5rem; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin: 1.2rem 0;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .stat .value { font-size: 1.5rem; font-weight: 700; }
+  .stat .label { color: var(--muted); font-size: 0.82rem; }
+  .sig { color: var(--accent2); }
+  .nosig { color: var(--muted); }
+  img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+  code {
+    background: var(--code-bg);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  a { color: var(--accent2); }
+  ul { padding-left: 1.2rem; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A/B Test Analysis + the Peeking Problem</h1>
+  <p class="tagline">Full statistical treatment of a mobile game A/B test, including a simulation of how much "checking daily and stopping early" inflates false positives.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="value nosig">p = 0.074</div><div class="label">retention_1 (not significant)</div></div>
+    <div class="stat"><div class="value sig">p = 0.0016</div><div class="label">retention_7 (significant)</div></div>
+    <div class="stat"><div class="value">22.6%</div><div class="label">false-positive rate from daily peeking</div></div>
+    <div class="stat"><div class="value">5.0%</div><div class="label">restored after correction</div></div>
+  </div>
+
+  <h2>The peeking problem, visualized</h2>
+  <p>8,000 simulated trials under the null hypothesis (no real effect), tested repeatedly over 14 simulated days. Naive peeking — stop as soon as p&lt;0.05 — quadruples the real false-positive rate above the nominal 5%. A simulation-calibrated significance boundary brings it back down.</p>
+  <img src="assets/fpr_inflation.png" alt="Chart showing false-positive rate climbing to 22.6% under naive daily peeking, vs. staying near 5% with a corrected significance boundary">
+
+  <h2>The question</h2>
+  <p>Cookie Cats moved its first progression gate from level 30 to level 40. Does that hurt player retention?</p>
+  <div class="card">
+    <strong>retention_1:</strong> gate_30 44.8% vs. gate_40 44.2% — diff 0.59pp, 95% CI [-0.06pp, 1.24pp], <strong>not significant</strong><br>
+    <strong>retention_7:</strong> gate_30 19.0% vs. gate_40 18.2% — diff 0.82pp, 95% CI [0.31pp, 1.33pp], <strong>significant</strong> — gate_40 is worse<br>
+    <strong>Guardrail</strong> (game rounds played, outlier excluded): Mann-Whitney p = 0.051 — borderline<br>
+    <strong>Recommendation:</strong> don't ship the gate_40 change — no next-day benefit, and a real hit to 7-day retention.
+  </div>
+
+  <h2>Why this exists</h2>
+  <p>Full write-up — power calculation, guardrail methodology, and what the peeking correction is actually doing — is in the repo README and the executable notebook.</p>
+  <p><a href="https://github.com/chodizzle/ab-test-peeking-problem">View the repo on GitHub →</a></p>
+
+  <footer>Dataset: <a href="https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats">Cookie Cats</a> (public, ~90K users). Built with pandas, SciPy, and statsmodels.</footer>
+</main>
+</body>
+</html>
