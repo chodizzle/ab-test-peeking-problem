@@ -22,7 +22,7 @@ Uses the public [Cookie Cats](https://www.kaggle.com/datasets/mursideyarkin/mobi
 - **retention_7**: gate_30 19.0% vs. gate_40 18.2%, diff = 0.82pp, 95% CI [0.31pp, 1.33pp], p = 0.0016. Significant, gate_40 is worse.
 - **Guardrail** (`sum_gamerounds`, outlier-excluded): Mann-Whitney p = 0.051. Borderline, no strong evidence the gate change tanks engagement.
 - **Recommendation:** don't ship the gate_40 change. No next-day retention benefit, and a real hit to 7-day retention, the metric that actually reflects long-term player value.
-- **Power:** `retention_1`'s dataset clears the ~9,742 users/arm required to detect a 2pp effect at 80% power. `retention_7` clears its own, separately-scaled ~24,658 users/arm required for a 1pp effect. Both results are real results, not underpowered shrugs.
+- **Power:** `retention_1`'s dataset clears the ~9,742 users/arm required to detect a 2pp effect at 80% power. `retention_7` clears its own, separately-scaled ~24,658 users/arm required for a 1pp effect. Both results are real results, not underpowered.
 - **Peeking simulation** (hypothetical: 14 simulated days at 1,800 users/group/day, 8,000 trials, true null, `retention_7`'s baseline): testing once at a fixed horizon gives a 4.5% false-positive rate, as expected. Checking daily and stopping at the first p<0.05 inflates that to **21.6%**, roughly 4-5x the nominal rate. A simulation-calibrated constant significance boundary (Pocock-style) brings it back to 5.0%. A simpler Bonferroni correction (alpha / 14) over-corrects to 2.2%, trading power for simplicity.
 
 ## What I learned
