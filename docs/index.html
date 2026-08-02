@@ -86,25 +86,25 @@
   <div class="stat-grid">
     <div class="stat"><div class="value nosig">p = 0.074</div><div class="label">retention_1 (not significant)</div></div>
     <div class="stat"><div class="value sig">p = 0.0016</div><div class="label">retention_7 (significant)</div></div>
-    <div class="stat"><div class="value">22.6%</div><div class="label">false-positive rate from daily peeking</div></div>
+    <div class="stat"><div class="value">21.6%</div><div class="label">false-positive rate from daily peeking</div></div>
     <div class="stat"><div class="value">5.0%</div><div class="label">restored after correction</div></div>
   </div>
 
   <h2>The peeking problem, visualized</h2>
-  <p>8,000 simulated trials under the null hypothesis (no real effect), tested repeatedly over 14 simulated days. Naive peeking — stop as soon as p&lt;0.05 — quadruples the real false-positive rate above the nominal 5%. A simulation-calibrated significance boundary brings it back down.</p>
-  <img src="assets/fpr_inflation.png" alt="Chart showing false-positive rate climbing to 22.6% under naive daily peeking, vs. staying near 5% with a corrected significance boundary">
+  <p>A hypothetical: 8,000 simulated trials under the null hypothesis (no real effect), tested repeatedly over 14 simulated days. Naive peeking, stopping as soon as p&lt;0.05, roughly quadruples the real false-positive rate above the nominal 5%. A simulation-calibrated significance boundary brings it back down.</p>
+  <img src="assets/fpr_inflation.png" alt="Chart showing false-positive rate climbing to 21.6% under naive daily peeking, vs. staying near 5% with a corrected significance boundary">
 
   <h2>The question</h2>
   <p>Cookie Cats moved its first progression gate from level 30 to level 40. Does that hurt player retention?</p>
   <div class="card">
-    <strong>retention_1:</strong> gate_30 44.8% vs. gate_40 44.2% — diff 0.59pp, 95% CI [-0.06pp, 1.24pp], <strong>not significant</strong><br>
-    <strong>retention_7:</strong> gate_30 19.0% vs. gate_40 18.2% — diff 0.82pp, 95% CI [0.31pp, 1.33pp], <strong>significant</strong> — gate_40 is worse<br>
-    <strong>Guardrail</strong> (game rounds played, outlier excluded): Mann-Whitney p = 0.051 — borderline<br>
-    <strong>Recommendation:</strong> don't ship the gate_40 change — no next-day benefit, and a real hit to 7-day retention.
+    <strong>retention_1:</strong> gate_30 44.8% vs. gate_40 44.2%, diff 0.59pp, 95% CI [-0.06pp, 1.24pp], <strong>not significant</strong><br>
+    <strong>retention_7:</strong> gate_30 19.0% vs. gate_40 18.2%, diff 0.82pp, 95% CI [0.31pp, 1.33pp], <strong>significant</strong>, gate_40 is worse<br>
+    <strong>Guardrail</strong> (game rounds played, outlier excluded): Mann-Whitney p = 0.051, borderline<br>
+    <strong>Recommendation:</strong> don't ship the gate_40 change. No next-day benefit, and a real hit to 7-day retention.
   </div>
 
   <h2>Why this exists</h2>
-  <p>Full write-up — power calculation, guardrail methodology, and what the peeking correction is actually doing — is in the repo README and the executable notebook.</p>
+  <p>Full write-up, including the power calculation, guardrail methodology, and what the peeking correction is actually doing, is in the repo README and the executable notebook.</p>
   <p><a href="https://github.com/chodizzle/ab-test-peeking-problem">View the repo on GitHub →</a></p>
 
   <footer>Dataset: <a href="https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats">Cookie Cats</a> (public, ~90K users). Built with pandas, SciPy, and statsmodels.</footer>
